@@ -1,0 +1,11 @@
+#!/bin/bash
+set -e
+
+SERVICE_NAME=d1_langyi
+
+# Stop and disable service before removal
+systemctl stop ${SERVICE_NAME}.service || true
+systemctl disable ${SERVICE_NAME}.service || true
+systemctl daemon-reload
+
+echo "d1_langyi service removed."

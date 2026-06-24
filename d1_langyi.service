@@ -1,0 +1,19 @@
+[Unit]
+Description=Start D1
+After=network.target
+
+[Service]
+User=robot
+AmbientCapabilities=CAP_NET_ADMIN
+CapabilityBoundingSet=CAP_NET_ADMIN
+WorkingDirectory=/home/robot/d1_langyi_sdk_demo
+Environment="ROS_DOMAIN_ID=42"
+Environment="ROS_LOCALHOST_ONLY=1"
+ExecStartPre=/bin/sleep 10
+ExecStart=/bin/bash -c "bash d1_service.sh"
+Restart=on-failure
+RestartSec=5
+Type=simple
+
+[Install]
+WantedBy=multi-user.target

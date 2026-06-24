@@ -1,0 +1,10 @@
+Package: d1-langyi-sdk
+Version: 1.0.0
+Architecture: arm64
+Maintainer: wuyunzhou
+Description: D1 Langyi SDK Demo - ROS2 launch service
+ Installs the d1_langyi systemd service and project files
+ to /home/robot/d1_langyi_sdk_demo.
+Depends: bash
+Priority: optional
+Section: misc

@@ -1,0 +1,13 @@
+#!/bin/bash
+set -e
+
+SERVICE_NAME=d1_langyi
+INSTALL_DIR=/home/robot/d1_langyi_sdk_demo
+SYSTEMD_DIR=/etc/systemd/system
+
+# Enable and start service
+systemctl daemon-reload
+systemctl enable ${SERVICE_NAME}.service
+systemctl start ${SERVICE_NAME}.service || true
+
+echo "d1_langyi service installed and started."
