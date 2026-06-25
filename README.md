@@ -1,6 +1,6 @@
 
 
-​	D1 Langyi Control Demo
+​	D1-朗毅控制演示
 
 
 ## 方式一：从源码构建
