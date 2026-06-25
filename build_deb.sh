@@ -11,14 +11,19 @@ DEB_NAME="${PKG_NAME}_${VERSION}_${ARCH}.deb"
 STAGING="${SCRIPT_DIR}/debian"
 INSTALL_DIR="${STAGING}/home/robot/d1_langyi_sdk_demo"
 SYSTEMD_DIR="${STAGING}/etc/systemd/system"
+NETWORK_DIR="${STAGING}/etc/systemd/network"
 
 echo "=== 清理旧的 staging 目录内容 ==="
-rm -rf "${INSTALL_DIR}" "${SYSTEMD_DIR}"
+rm -rf "${INSTALL_DIR}" "${SYSTEMD_DIR}" "${NETWORK_DIR}"
 mkdir -p "${INSTALL_DIR}"
 mkdir -p "${SYSTEMD_DIR}"
+mkdir -p "${NETWORK_DIR}"
 
 echo "=== 复制 service 文件 ==="
 cp "${SCRIPT_DIR}/d1_langyi.service" "${SYSTEMD_DIR}/d1_langyi.service"
+
+echo "=== 复制网络配置 ==="
+cp "${SCRIPT_DIR}/10-eth0-static.network" "${NETWORK_DIR}/10-eth0-static.network"
 
 echo "=== 复制项目文件 ==="
 # 复制运行时必要文件，排除 debian 打包目录本身、git、log

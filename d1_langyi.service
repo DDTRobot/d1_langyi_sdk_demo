@@ -4,8 +4,6 @@ After=network.target
 
 [Service]
 User=robot
-AmbientCapabilities=CAP_NET_ADMIN
-CapabilityBoundingSet=CAP_NET_ADMIN
 WorkingDirectory=/home/robot/d1_langyi_sdk_demo
 Environment="ROS_DOMAIN_ID=42"
 Environment="ROS_LOCALHOST_ONLY=1"

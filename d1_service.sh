@@ -1,6 +1,5 @@
 #!/bin/bash
 set -e
-ifconfig eth0 inet 192.168.19.100  netmask 255.255.255.0  broadcast 192.168.19.1
 # 启动 tita_bringup
 echo ">>> 启动 tita_bringup ..."
 source /opt/d1_ros2/namespace.sh

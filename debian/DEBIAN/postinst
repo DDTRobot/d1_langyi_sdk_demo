@@ -2,8 +2,9 @@
 set -e
 
 SERVICE_NAME=d1_langyi
-INSTALL_DIR=/home/robot/d1_langyi_sdk_demo
-SYSTEMD_DIR=/etc/systemd/system
+
+# Apply static IP config
+systemctl restart systemd-networkd || true
 
 # Enable and start service
 systemctl daemon-reload
