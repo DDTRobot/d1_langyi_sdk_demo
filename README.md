@@ -6,7 +6,7 @@
 ## 方式一：从源码构建
 
 ```bash
-git clone https://github.com/wyz1475579882/D1_langyi_sdk_demo.git
+git clone <repo-url>
 cd D1_langyi_sdk_demo
 colcon build
 ```
