@@ -8,7 +8,5 @@ systemctl restart systemd-networkd || true
 
 # Enable and start service
 systemctl daemon-reload
-systemctl enable ${SERVICE_NAME}.service
-systemctl start ${SERVICE_NAME}.service || true
 
-echo "d1_langyi service installed and started."
+echo "d1_langyi service installed."

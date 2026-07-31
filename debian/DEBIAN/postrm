@@ -1,0 +1,10 @@
+#!/bin/bash
+set -e
+
+case "$1" in
+  remove|purge)
+    # 文件已被 dpkg 删除，重启 systemd-networkd 使配置回退（释放静态 IP）
+    systemctl restart systemd-networkd || true
+    echo "d1_langyi network config removed, systemd-networkd restarted."
+    ;;
+esac
