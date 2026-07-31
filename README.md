@@ -25,7 +25,7 @@ bash start_D1.sh
 sudo dpkg -i d1-langyi-sdk_1.0.0_arm64.deb
 ```
 
-安装完成后服务会自动启动，项目文件部署至 `/home/robot/d1_langyi_sdk_demo/`。
+安装完成后服务可手动启动，项目文件部署至 `/opt/d1_langyi_sdk_demo/`。
 
 查看服务状态：
 

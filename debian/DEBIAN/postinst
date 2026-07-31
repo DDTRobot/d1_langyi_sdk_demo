@@ -2,6 +2,10 @@
 set -e
 
 SERVICE_NAME=d1_langyi
+INSTALL_DIR=/opt/d1_langyi_sdk_demo
+
+# 确保服务运行用户对安装目录有写权限（日志等）
+chown -R robot:robot "${INSTALL_DIR}" || true
 
 # Apply static IP config
 systemctl restart systemd-networkd || true

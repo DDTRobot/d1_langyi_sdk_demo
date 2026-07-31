@@ -9,9 +9,14 @@ ARCH="arm64"
 DEB_NAME="${PKG_NAME}_${VERSION}_${ARCH}.deb"
 
 STAGING="${SCRIPT_DIR}/debian"
-INSTALL_DIR="${STAGING}/home/robot/d1_langyi_sdk_demo"
+INSTALL_DIR="${STAGING}/opt/d1_langyi_sdk_demo"
 SYSTEMD_DIR="${STAGING}/etc/systemd/system"
 NETWORK_DIR="${STAGING}/etc/systemd/network"
+
+echo "=== 编译工作空间 (colcon build) ==="
+source /opt/d1_ros2/namespace.sh
+cd "${SCRIPT_DIR}"
+colcon build
 
 echo "=== 清理旧的 staging 目录内容 ==="
 rm -rf "${INSTALL_DIR}" "${SYSTEMD_DIR}" "${NETWORK_DIR}"

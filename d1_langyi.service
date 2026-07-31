@@ -4,10 +4,9 @@ After=network.target
 
 [Service]
 User=robot
-WorkingDirectory=/home/robot/d1_langyi_sdk_demo
+WorkingDirectory=/opt/d1_langyi_sdk_demo
 Environment="ROS_DOMAIN_ID=42"
 Environment="ROS_LOCALHOST_ONLY=1"
-ExecStartPre=/bin/sleep 10
 ExecStart=/bin/bash -c "bash d1_service.sh"
 Restart=on-failure
 RestartSec=5
