@@ -89,7 +89,8 @@ void SDKCmdNode::publishUserCommand(double lin_x, double lin_y, double lin_z,
                                     const std::string& fsm_mode)
 {
   auto cmd = std::make_unique<ddt_msgs::msg::UserCommand>();
-  cmd->header.stamp = this->now();
+  cmd->header.stamp.sec = 0;
+  cmd->header.stamp.nanosec = 0;
   cmd->header.frame_id = twist_frame_id_;   // 使用配置的坐标系
   cmd->fsm_mode = fsm_mode;
   
