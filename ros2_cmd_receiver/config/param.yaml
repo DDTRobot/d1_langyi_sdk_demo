@@ -1,0 +1,10 @@
+/**:
+  ros__parameters:
+    # PC IP on the robot network (robot sends heartbeat to this address)
+    server_ip: "192.168.19.101"
+    server_port: 8888
+    # Robot listens for cmd_vel UDP packets on this port
+    client_port: 9999
+    fsm_mode: ""
+    max_linear_velocity: 2.0
+    max_angular_velocity: 1.0

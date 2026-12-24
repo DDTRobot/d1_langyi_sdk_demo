@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-SERVICE_NAME=d1_langyi
+SERVICE_NAME=d1_receiver
 
 # Stop and disable service before removal
 systemctl stop ${SERVICE_NAME}.service || true

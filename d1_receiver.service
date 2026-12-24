@@ -1,0 +1,18 @@
+[Unit]
+Description=ROS 2 Launch Services of d1 with langyinav ros2
+After=network.target
+
+[Service]
+User=robot
+WorkingDirectory=/opt/d1_langyi_sdk_demo
+ExecStart=/bin/bash -c "source /opt/d1_ros2/env.sh && source /opt/d1_langyi_sdk_demo/install/setup.bash && ros2 launch ros2_cmd_receiver network_cmd.launch.py"
+Restart=on-failure
+RestartSec=2
+Type=simple
+CapabilityBoundingSet=CAP_SYS_NICE
+AmbientCapabilities=CAP_SYS_NICE
+LimitRTPRIO=infinity
+LimitMEMLOCK=infinity
+
+[Install]
+WantedBy=multi-user.target
