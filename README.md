@@ -1,6 +1,5 @@
 
-
-​	D1-朗毅控制演示
+​D1-朗毅控制演示
 
 
 ## 方式一：从源码构建
@@ -45,4 +44,11 @@ sudo dpkg -r d1-langyi-sdk
 bash build_deb.sh
 ```
 
+# 下电时间配置
 
+修改`/opt/d1_ros2/share/ddt_bringup/config/params.yaml`
+```
+....
+battery_shutdown_delay: 5 //默认是:5s  在跟导航塔配合使用时，为了让导航塔比主机先关机，需要将参数改成:96s
+```
+注意：* 遥控器`robot_shuntDown`按钮触发下电
