@@ -1,0 +1,8 @@
+enabled: true
+ip: 192.168.19.101
+port: 8899
+method: GET
+topic: emergency_event
+message_type: ddt_msgs/msg/Emergency
+cooldown_sec: 60
+trigger_quiet_sec: 3

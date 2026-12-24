@@ -30,7 +30,7 @@ sudo dpkg -i d1-langyi-sdk_1.0.0_arm64.deb
 查看服务状态：
 
 ```bash
-systemctl status d1_langyi.service
+systemctl status d1_receiver.service
 ```
 
 卸载：

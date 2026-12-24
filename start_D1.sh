@@ -7,7 +7,7 @@ source /opt/d1_ros2/namespace.sh
 source install/setup.bash
 
 echo "机器人命名空间设置为: $ROBOT_NS"
-ros2 launch tita_bringup sdk_launch.py &
+ros2 launch ros2_cmd_receiver network_cmd.launch.py &
 # 记录后台进程 PID，方便后续管理
 LAUNCH_PID=$!
 # 等待主进程退出

@@ -25,7 +25,7 @@ mkdir -p "${SYSTEMD_DIR}"
 mkdir -p "${NETWORK_DIR}"
 
 echo "=== 复制 service 文件 ==="
-cp "${SCRIPT_DIR}/d1_langyi.service" "${SYSTEMD_DIR}/d1_langyi.service"
+cp "${SCRIPT_DIR}/d1_receiver.service" "${SYSTEMD_DIR}/d1_receiver.service"
 
 echo "=== 复制网络配置 ==="
 cp "${SCRIPT_DIR}/10-eth0-static.network" "${NETWORK_DIR}/10-eth0-static.network"
