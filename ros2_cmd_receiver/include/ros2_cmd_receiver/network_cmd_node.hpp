@@ -6,8 +6,10 @@
 #include "ros2_cmd_receiver/client.h"
 #include "rclcpp/rclcpp.hpp"
 #include <atomic>
+#include <chrono>
 #include <memory>
 #include <mutex>
+#include <optional>
 #include <string>
 
 class NetworkCmdNode : public rclcpp::Node {
@@ -36,6 +38,8 @@ private:
 
   std::unique_ptr<UDPCmdVel::Receiver> udp_receiver_;
   ddt_msgs::msg::UserCommand current_command_;
+  std::optional<std::chrono::steady_clock::time_point> last_udp_cmd_time_;
+  std::chrono::milliseconds udp_cmd_timeout_;
   std::string current_fsm_state_;
 
   std::atomic<bool> running_;

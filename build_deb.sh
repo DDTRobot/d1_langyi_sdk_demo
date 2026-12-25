@@ -3,12 +3,23 @@
 set -e
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-PKG_NAME="d1-langyi-sdk"
-VERSION="1.0.0"
-ARCH="arm64"
+STAGING="${SCRIPT_DIR}/debian"
+CONTROL_FILE="${STAGING}/DEBIAN/control"
+
+control_field() {
+  awk -v field="$1:" '$1 == field {print $2; exit}' "${CONTROL_FILE}"
+}
+
+PKG_NAME="$(control_field Package)"
+VERSION="$(control_field Version)"
+ARCH="$(control_field Architecture)"
+if [[ -z "$PKG_NAME" || -z "$VERSION" || -z "$ARCH" ]]; then
+  echo "control 文件缺少 Package、Version 或 Architecture" >&2
+  exit 1
+fi
+dpkg --validate-version "$VERSION"
 DEB_NAME="${PKG_NAME}_${VERSION}_${ARCH}.deb"
 
-STAGING="${SCRIPT_DIR}/debian"
 INSTALL_DIR="${STAGING}/opt/d1_langyi_sdk_demo"
 SYSTEMD_DIR="${STAGING}/etc/systemd/system"
 NETWORK_DIR="${STAGING}/etc/systemd/network"

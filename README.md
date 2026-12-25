@@ -18,10 +18,10 @@ bash start_D1.sh
 
 ## 方式二：deb 包安装
 
-从仓库根目录下载 `d1-langyi-sdk_1.0.0_arm64.deb`，然后在机器人上执行：
+从仓库根目录下载 `d1-langyi-sdk_2.0.0+20261225-1_arm64.deb`，然后在机器人上执行：
 
 ```bash
-sudo dpkg -i d1-langyi-sdk_1.0.0_arm64.deb
+sudo dpkg -i d1-langyi-sdk_2.0.0+20261225-1_arm64.deb
 ```
 
 安装完成后服务可手动启动，项目文件部署至 `/opt/d1_langyi_sdk_demo/`。
