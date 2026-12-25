@@ -5,6 +5,7 @@
     server_port: 8888
     # Robot listens for cmd_vel UDP packets on this port
     client_port: 9999
+    udp_cmd_timeout_ms: 300
     fsm_mode: ""
     max_linear_velocity: 2.0
     max_angular_velocity: 1.0

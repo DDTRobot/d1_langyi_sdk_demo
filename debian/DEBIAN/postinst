@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-SERVICE_NAME=d1_langyi
+SERVICE_NAME=d1_receiver
 INSTALL_DIR=/opt/d1_langyi_sdk_demo
 
 # 确保服务运行用户对安装目录有写权限（日志等）

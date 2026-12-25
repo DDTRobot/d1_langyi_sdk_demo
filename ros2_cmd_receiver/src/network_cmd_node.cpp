@@ -12,6 +12,12 @@ NetworkCmdNode::NetworkCmdNode(const rclcpp::NodeOptions &options)
   this->declare_parameter("fsm_mode", "loco");
   this->declare_parameter("max_linear_velocity", 2.0);
   this->declare_parameter("max_angular_velocity", 1.0);
+  const auto udp_timeout_ms =
+      this->declare_parameter<int64_t>("udp_cmd_timeout_ms", 300);
+  if (udp_timeout_ms <= 0) {
+    throw std::invalid_argument("udp_cmd_timeout_ms must be positive");
+  }
+  udp_cmd_timeout_ = std::chrono::milliseconds(udp_timeout_ms);
 
   // 读取参数值
   std::string server_ip;
@@ -84,7 +90,7 @@ NetworkCmdNode::NetworkCmdNode(const rclcpp::NodeOptions &options)
   last_cmd_log_time_ = this->get_clock()->now();
   last_error_log_time_ = this->get_clock()->now();
 
-  // 创建定时器（50Hz控制循环）
+  // 创建定时器（20 Hz 控制循环）
   auto period = std::chrono::duration<double>(0.05);
   timer_ = this->create_wall_timer(
       period, std::bind(&NetworkCmdNode::controlTimerCallback, this));
@@ -121,6 +127,8 @@ void NetworkCmdNode::onVelocityReceived(const UDPCmdVel::CmdDataStruct &cmd) {
   current_command_.twist.angular.z =
       clampVelocity(cmd.angular_z, max_angular_vel_);
 
+  last_udp_cmd_time_ = std::chrono::steady_clock::now();
+
   // 统计有效命令
   valid_cmd_count_++;
   const auto now = this->get_clock()->now();
@@ -156,31 +164,31 @@ void NetworkCmdNode::onReceiverError(const std::string &error_msg) {
 
 void NetworkCmdNode::controlTimerCallback() {
   std::lock_guard<std::mutex> lock(control_mutex_);
+  const auto now = std::chrono::steady_clock::now();
   // 检查本地命令是否超时
   if (has_local_command_) {
-    auto now = std::chrono::steady_clock::now();
     if ((now - last_local_cmd_time_) > local_cmd_timeout_) {
       has_local_command_ = false;
       RCLCPP_DEBUG(this->get_logger(),
-                   "Local command timeout, switching to UDP");
+                   "Local command timeout");
     }
   }
+  const bool udp_command_fresh =
+      last_udp_cmd_time_ && now - *last_udp_cmd_time_ < udp_cmd_timeout_;
   // 创建并发布UserCommand消息
   auto cmd_msg = std::make_unique<ddt_msgs::msg::UserCommand>();
-  auto now = this->get_clock()->now();
 
   if (has_local_command_) {
-    // 无UDP指令，使用订阅话题数据
+    // 未超时的本地指令优先
     cmd_msg->twist = local_command_.twist;
     cmd_msg->pose = local_command_.pose;
     cmd_msg->fsm_mode = local_command_.fsm_mode;
-  } else if (valid_cmd_count_.load() > 0) {
-
+  } else if (udp_command_fresh) {
     cmd_msg->twist = current_command_.twist;
     cmd_msg->pose = current_command_.pose;
     cmd_msg->fsm_mode = current_fsm_state_;
   } else {
-    // 两者都无，输出零速度
+    // 没有未超时的指令，输出零速度
     cmd_msg->twist = geometry_msgs::msg::Twist();
     cmd_msg->pose = geometry_msgs::msg::Pose();
     cmd_msg->fsm_mode = current_fsm_state_;
